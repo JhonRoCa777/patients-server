@@ -1,0 +1,14 @@
+version: '3.9'
+services:
+  infrastructure:
+    container_name: patients_infrastructure_dev
+    image: patients_infrastructure:dev
+    build:
+      context: ./Infrastructure
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_URLS: "http://+:8080"
+      ASPNETCORE_ENVIRONMENT: "Development"
+      DB_CONNECTION_STRING: "Server=host.docker.internal,1433;Database=patients_db;User Id=sa;Password=hola1234;TrustServerCertificate=True;"
